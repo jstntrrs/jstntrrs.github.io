@@ -79,7 +79,7 @@
           >
             <span class="pname">
               <span class="star" x-show="row.i === leader">★</span>
-              <span x-text="row.p.name"></span>
+              <span :class="{leader: row.i === leader}" x-text="row.p.name"></span>
             </span>
             <span class="money" x-text="fmt(row.p.money)"></span>
           </button>

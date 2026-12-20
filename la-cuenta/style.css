@@ -165,10 +165,18 @@ body
   color: #ddd;
 }
 
+.pname span.leader
+{
+  padding-bottom: 4px;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
 .star
 {
-  color: var(--accent);
-  font-size: .85em;
+  color: #fff;
+  font-size: 1.35em;
   line-height: 1;
   flex: 0 0 auto
 }
