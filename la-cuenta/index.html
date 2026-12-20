@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Score</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body x-data="scoreApp()" x-cloak>
+
+<!-- SETUP -->
+<section class="screen" x-show="screen === 'setup'">
+  <div class="strip">
+    <button class="add" @click="addPlayer" :disabled="draft.length >= 8">+ Add player</button>
+  </div>
+  <div class="body">
+    <template x-for="p in draft" :key="p.id">
+      <div class="nrow">
+        <button class="dot" :class="{empty: !p.color}"
+          :style="p.color ? 'background:' + p.color : ''"
+          @click="openPalette(p.id)"></button>
+        <input x-model="p.name" :placeholder="'Player ' + (draft.indexOf(p)+1)">
+        <button class="rm" @click="removePlayer(p.id)"
+          :disabled="draft.length <= 3">×</button>
+      </div>
+    </template>
+  </div>
+  <div class="palette" x-show="paletteFor !== null">
+    <template x-for="c in PALETTE" :key="c">
+      <button class="swatch"
+        :class="{cur: draft.find(p => p.id === paletteFor)?.color === c}"
+        :style="'background:' + c"
+        :disabled="usedByOther(c)"
+        @click="pickColor(c)"></button>
+    </template>
+  </div>
+  <div class="actions">
+    <button class="danger" :class="{armed: resetArmed}" @click="askReset"
+      x-text="resetArmed ? 'Tap again' : 'Reset'"></button>
+    <button class="primary" @click="start" :disabled="!canStart">Start</button>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="screen" x-show="screen === 'game'">
+  <div class="body">
+    <template x-for="row in sorted" :key="row.i">
+      <button class="prow" :style="'--c:' + row.p.color" @click="openDeduct(row.i)">
+        <span class="pname">
+          <span class="star" x-show="row.i === leader">★</span>
+          <span x-text="row.p.name"></span>
+        </span>
+        <span class="money" x-text="fmt(row.p.money)"></span>
+      </button>
+    </template>
+  </div>
+  <div class="actions">
+    <button class="danger" :class="{armed: endArmed}" @click="askEnd"
+      x-text="endArmed ? 'Tap again to end' : 'End game'"></button>
+  </div>
+</section>
+
+<!-- DEDUCT -->
+<section class="screen" x-show="screen === 'deduct'">
+  <div class="body">
+    <div class="amtrow" :style="cur >= 0 ? 'border-bottom-color:' + players[cur].color : ''">
+      <input id="amt" type="number" inputmode="decimal"
+        :placeholder="cur >= 0 ? 'Amount for ' + players[cur].name : 'Amount'" x-model="amount">
+    </div>
+    <div id="opts">
+      <template x-for="opt in options" :key="opt.key">
+        <button class="orow" :class="{sel: selectedKey === opt.key}"
+          :style="'--c:' + (opt.color || ACCENT)" @click="pick(opt)">
+          <span x-text="opt.label"></span>
+        </button>
+      </template>
+    </div>
+  </div>
+  <div class="actions">
+    <button @click="screen = 'game'">Cancel</button>
+    <button class="primary" @click="confirmDeduct">Deduct</button>
+  </div>
+</section>
+
+</body>
+</html>
