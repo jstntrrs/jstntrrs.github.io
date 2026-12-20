@@ -11,7 +11,7 @@ function scoreApp() {
     "#9b59b6",
     "#e84393",
   ];
-  const START = { 3: 1400, 4: 1300, 5: 1200, 6: 1100, 7: 1000, 8: 900 };
+  const START = { 3: 900, 4: 1000, 5: 1100, 6: 1200, 7: 1300, 8: 1400 };
   return {
     PALETTE,
     screen: "setup",
