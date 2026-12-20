@@ -106,7 +106,8 @@
             id="amt"
             type="number"
             inputmode="decimal"
-            :placeholder="cur >= 0 ? 'Amount for ' + players[cur].name : 'Amount'"
+            placeholder="Enter amount"
+            :aria-label="cur >= 0 ? 'Amount to deduct for ' + players[cur].name : 'Amount to deduct'"
             x-model="amount"
           />
         </div>
@@ -115,10 +116,14 @@
             <button
               class="orow"
               :class="{sel: selectedKey === opt.key}"
-              :style="'--c:' + (opt.color || ACCENT)"
+              :aria-pressed="selectedKey === opt.key"
+              :style="opt.color ? '--c:' + opt.color : ''"
               @click="pick(opt)"
             >
-              <span class="option-label" x-text="opt.label"></span>
+              <span class="option-label">
+                <span class="option-name" x-text="opt.label"></span>
+                <span class="option-detail" x-text="opt.detail"></span>
+              </span>
               <span
                 class="money"
                 x-show="opt.money !== undefined"

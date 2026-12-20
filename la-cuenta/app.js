@@ -12,11 +12,8 @@ function scoreApp() {
     "#e84393",
   ];
   const START = { 3: 1400, 4: 1300, 5: 1200, 6: 1100, 7: 1000, 8: 900 };
-  const ACCENT = "#22aa66";
-
   return {
     PALETTE,
-    ACCENT,
     screen: "setup",
     draft: [
       { id: 0, name: "", color: WHITE },
@@ -51,7 +48,8 @@ function scoreApp() {
       const opts = [
         {
           key: "self",
-          label: "Just me (" + p[this.cur].name + ")",
+          label: p[this.cur].name,
+          detail: "Full amount",
           color: p[this.cur].color,
           money: p[this.cur].money,
           mode: "self",
@@ -61,7 +59,8 @@ function scoreApp() {
         if (i === this.cur) return;
         opts.push({
           key: "pair-" + i,
-          label: "50/50 with " + pl.name,
+          label: pl.name,
+          detail: "Split 50/50",
           color: pl.color,
           money: pl.money,
           mode: "pair",
@@ -70,7 +69,8 @@ function scoreApp() {
       });
       opts.push({
         key: "all",
-        label: "Split with all (" + p.length + ")",
+        label: "Everyone",
+        detail: "Split " + p.length + " ways",
         color: null,
         mode: "all",
       });

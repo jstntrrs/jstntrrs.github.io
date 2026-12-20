@@ -21,8 +21,9 @@ body
   --pad: clamp(12px, 2vh, 16px);
   --row-min: clamp(48px, 8.4vh, 86px);
   --hair: #1c1c1c;
-  --accent: #22aa66;
+  --accent: #aaa;
   --sw: clamp(32px, 5.6vh, 44px);
+  --player-font: clamp(24px, 8vw, 38px);
 }
 
 body
@@ -77,6 +78,8 @@ body
   border-radius: 0;
   padding: 0;
   font: inherit;
+  font-size: var(--player-font);
+  font-weight: 700;
   color: #eee;
   outline: none;
 }
@@ -90,21 +93,20 @@ body
 {
   flex: 0 0 10%;
   align-self: stretch;
-  background: transparent;
   border-radius: 0;
   padding: 0;
-  border: 2px solid transparent;
+  border: none;
 }
 
 .rm
 {
   flex: 0 0 max(10%, 44px);
   align-self: stretch;
-  background: #1c1c1c;
+  background: var(--accent);
   border: none;
   border-radius: 0;
   padding: 0;
-  color: #888;
+  color: #0d0d0d;
   font: inherit;
   font-size: 1.3em;
   line-height: 1;
@@ -161,8 +163,9 @@ body
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: clamp(18px, 5vw, 24px);
-  color: #ddd;
+  font-size: var(--player-font);
+  font-weight: 700;
+  color: #fff;
 }
 
 .pname span.leader
@@ -176,7 +179,7 @@ body
 .star
 {
   color: #fff;
-  font-size: 1.35em;
+  font-size: calc(var(--player-font) * 1.2);
   line-height: 1;
   flex: 0 0 auto
 }
@@ -186,7 +189,7 @@ body
   flex: 0 0 auto;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  font-size: clamp(24px, 8vw, 38px);
+  font-size: var(--player-font);
   line-height: 1;
   color: #fff;
 }
@@ -236,7 +239,7 @@ body
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 var(--pad) 0 calc(10% + var(--pad));
+  padding: 6px var(--pad) 6px calc(10% + var(--pad));
   border: none;
   border-bottom: 1px solid var(--hair);
   border-radius: 0;
@@ -255,16 +258,30 @@ body
   top: 0;
   bottom: 0;
   width: 10%;
-  background: var(--c);
+  background: var(--c, var(--accent));
   opacity: .35;
 }
 
 .option-label
 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0
+}
+
+.option-name
+{
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  min-width: 0
+  font-size: var(--player-font);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.option-detail
+{
+  font-size: clamp(15px, 4vw, 18px);
 }
 
 .orow.sel
